@@ -10,33 +10,205 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicInvoicesRouteImport } from './routes/api/public/invoices'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicPortfolioRouteImport } from './routes/api/public/portfolio'
+import { Route as ApiPublicProjectsRouteImport } from './routes/api/public/projects'
+import { Route as ApiPublicTicketsRouteImport } from './routes/api/public/tickets'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicEnquiriesIdRouteImport } from './routes/api/public/enquiries.$id'
+import { Route as ApiPublicProjectsIdRouteImport } from './routes/api/public/projects.$id'
+import { Route as ApiPublicTasksIdRouteImport } from './routes/api/public/tasks.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInvoicesRoute = ApiPublicInvoicesRouteImport.update({
+  id: '/api/public/invoices',
+  path: '/api/public/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPortfolioRoute = ApiPublicPortfolioRouteImport.update({
+  id: '/api/public/portfolio',
+  path: '/api/public/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProjectsRoute = ApiPublicProjectsRouteImport.update({
+  id: '/api/public/projects',
+  path: '/api/public/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTicketsRoute = ApiPublicTicketsRouteImport.update({
+  id: '/api/public/tickets',
+  path: '/api/public/tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEnquiriesIdRoute = ApiPublicEnquiriesIdRouteImport.update({
+  id: '/api/public/enquiries/$id',
+  path: '/api/public/enquiries/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProjectsIdRoute = ApiPublicProjectsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicProjectsRoute,
+} as any)
+const ApiPublicTasksIdRoute = ApiPublicTasksIdRouteImport.update({
+  id: '/api/public/tasks/$id',
+  path: '/api/public/tasks/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/portfolio': typeof ApiPublicPortfolioRoute
+  '/api/public/projects': typeof ApiPublicProjectsRouteWithChildren
+  '/api/public/tickets': typeof ApiPublicTicketsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/enquiries/$id': typeof ApiPublicEnquiriesIdRoute
+  '/api/public/projects/$id': typeof ApiPublicProjectsIdRoute
+  '/api/public/tasks/$id': typeof ApiPublicTasksIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/portfolio': typeof ApiPublicPortfolioRoute
+  '/api/public/projects': typeof ApiPublicProjectsRouteWithChildren
+  '/api/public/tickets': typeof ApiPublicTicketsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/enquiries/$id': typeof ApiPublicEnquiriesIdRoute
+  '/api/public/projects/$id': typeof ApiPublicProjectsIdRoute
+  '/api/public/tasks/$id': typeof ApiPublicTasksIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/invoices': typeof ApiPublicInvoicesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/portfolio': typeof ApiPublicPortfolioRoute
+  '/api/public/projects': typeof ApiPublicProjectsRouteWithChildren
+  '/api/public/tickets': typeof ApiPublicTicketsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/enquiries/$id': typeof ApiPublicEnquiriesIdRoute
+  '/api/public/projects/$id': typeof ApiPublicProjectsIdRoute
+  '/api/public/tasks/$id': typeof ApiPublicTasksIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/api/auth/$'
+    | '/api/public/home'
+    | '/api/public/invoices'
+    | '/api/public/me'
+    | '/api/public/portfolio'
+    | '/api/public/projects'
+    | '/api/public/tickets'
+    | '/api/public/version'
+    | '/api/public/enquiries/$id'
+    | '/api/public/projects/$id'
+    | '/api/public/tasks/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/api/auth/$'
+    | '/api/public/home'
+    | '/api/public/invoices'
+    | '/api/public/me'
+    | '/api/public/portfolio'
+    | '/api/public/projects'
+    | '/api/public/tickets'
+    | '/api/public/version'
+    | '/api/public/enquiries/$id'
+    | '/api/public/projects/$id'
+    | '/api/public/tasks/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/api/auth/$'
+    | '/api/public/home'
+    | '/api/public/invoices'
+    | '/api/public/me'
+    | '/api/public/portfolio'
+    | '/api/public/projects'
+    | '/api/public/tickets'
+    | '/api/public/version'
+    | '/api/public/enquiries/$id'
+    | '/api/public/projects/$id'
+    | '/api/public/tasks/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  LoginRoute: typeof LoginRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicInvoicesRoute: typeof ApiPublicInvoicesRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicPortfolioRoute: typeof ApiPublicPortfolioRoute
+  ApiPublicProjectsRoute: typeof ApiPublicProjectsRouteWithChildren
+  ApiPublicTicketsRoute: typeof ApiPublicTicketsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicEnquiriesIdRoute: typeof ApiPublicEnquiriesIdRoute
+  ApiPublicTasksIdRoute: typeof ApiPublicTasksIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +220,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/invoices': {
+      id: '/api/public/invoices'
+      path: '/api/public/invoices'
+      fullPath: '/api/public/invoices'
+      preLoaderRoute: typeof ApiPublicInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/portfolio': {
+      id: '/api/public/portfolio'
+      path: '/api/public/portfolio'
+      fullPath: '/api/public/portfolio'
+      preLoaderRoute: typeof ApiPublicPortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/projects': {
+      id: '/api/public/projects'
+      path: '/api/public/projects'
+      fullPath: '/api/public/projects'
+      preLoaderRoute: typeof ApiPublicProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tickets': {
+      id: '/api/public/tickets'
+      path: '/api/public/tickets'
+      fullPath: '/api/public/tickets'
+      preLoaderRoute: typeof ApiPublicTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/enquiries/$id': {
+      id: '/api/public/enquiries/$id'
+      path: '/api/public/enquiries/$id'
+      fullPath: '/api/public/enquiries/$id'
+      preLoaderRoute: typeof ApiPublicEnquiriesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/projects/$id': {
+      id: '/api/public/projects/$id'
+      path: '/$id'
+      fullPath: '/api/public/projects/$id'
+      preLoaderRoute: typeof ApiPublicProjectsIdRouteImport
+      parentRoute: typeof ApiPublicProjectsRoute
+    }
+    '/api/public/tasks/$id': {
+      id: '/api/public/tasks/$id'
+      path: '/api/public/tasks/$id'
+      fullPath: '/api/public/tasks/$id'
+      preLoaderRoute: typeof ApiPublicTasksIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ApiPublicProjectsRouteChildren {
+  ApiPublicProjectsIdRoute: typeof ApiPublicProjectsIdRoute
+}
+
+const ApiPublicProjectsRouteChildren: ApiPublicProjectsRouteChildren = {
+  ApiPublicProjectsIdRoute: ApiPublicProjectsIdRoute,
+}
+
+const ApiPublicProjectsRouteWithChildren =
+  ApiPublicProjectsRoute._addFileChildren(ApiPublicProjectsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  LoginRoute: LoginRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicInvoicesRoute: ApiPublicInvoicesRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicPortfolioRoute: ApiPublicPortfolioRoute,
+  ApiPublicProjectsRoute: ApiPublicProjectsRouteWithChildren,
+  ApiPublicTicketsRoute: ApiPublicTicketsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicEnquiriesIdRoute: ApiPublicEnquiriesIdRoute,
+  ApiPublicTasksIdRoute: ApiPublicTasksIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

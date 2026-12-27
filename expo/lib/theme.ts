@@ -11,40 +11,30 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-export const palette = {
-  light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
-  },
-  dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
-  },
+const brand = {
+  background: "#001421",
+  foreground: "#f2faff",
+  card: "#06202f",
+  cardForeground: "#f2faff",
+  primary: "#18d7e8",
+  primaryForeground: "#001421",
+  secondary: "#0b2a3c",
+  secondaryForeground: "#f2faff",
+  muted: "#0b2a3c",
+  mutedForeground: "#9db7c6",
+  destructive: "#ff6b6b",
+  destructiveForeground: "#001421",
+  border: "#16384b",
+  input: "#0b2a3c",
 } as const;
+
+// The idea: one continuous neon line (blue to cyan) traced on deep navy, like the logo. Dark in both appearances.
+export const palette = { light: brand, dark: brand } as const;
+
+// The logo line's two ends.
+export const line = { blue: "#078bff", cyan: "#18d7e8" } as const;
+
+export const fonts = { body: "Sora_400Regular", medium: "Sora_500Medium", title: "Sora_600SemiBold" } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
