@@ -12,6 +12,7 @@ import {
   listProjects,
   listTasks,
   listTickets,
+  TASK_COLUMNS,
   toEnquiry,
   toTask,
 } from "./data.server";
@@ -42,7 +43,7 @@ export const setTaskStatus = createServerFn({ method: "POST" })
       .from("tasks")
       .update({ status: data.status, updated_at: new Date().toISOString() })
       .eq("id", data.id)
-      .select("id, project_id, title, description, status, due_date, projects(title)")
+      .select(TASK_COLUMNS)
       .single();
     if (error) throw new Error("Could not update the task");
     return toTask(row);

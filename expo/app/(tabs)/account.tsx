@@ -6,17 +6,16 @@ import { ScrollView, View } from "react-native";
 import { Group, Row, SectionTitle, useTabScreenPadding } from "@/components/app/parts";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
-import { getMe } from "@/lib/api.gen";
 import { signOut, useLovableSession } from "@/lib/lovable-auth-phone";
+import { forgetMe, isAdmin, useMe } from "@/lib/me";
 import { ROLE_LABEL } from "@/lib/stages";
-import { useApi } from "@/lib/use-api";
 
 const ISSUER = (process.env.EXPO_PUBLIC_LOVABLE_AUTH_ISSUER ?? "").replace(/\/+$/, "");
 
 export default function Account() {
   const padding = useTabScreenPadding();
   const session = useLovableSession();
-  const me = useApi(getMe);
+  const me = useMe();
   const [accountURL, setAccountURL] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -31,7 +30,8 @@ export default function Account() {
   }, []);
 
   const user = session.status === "signedIn" ? session.user : null;
-  const role = me.data?.role;
+  const role = me?.role;
+  const unread = me?.unreadNotifications ?? 0;
 
   return (
     <ScrollView
@@ -41,17 +41,31 @@ export default function Account() {
     >
       <View className="mb-group mt-inset">
         <Text accessibilityRole="header" variant="title" numberOfLines={2}>
-          {me.data?.name ?? user?.name ?? "Account"}
+          {me?.name ?? user?.name ?? "Account"}
         </Text>
         <Text className="text-muted-foreground" numberOfLines={1}>
-          {[me.data?.email ?? user?.email, role ? ROLE_LABEL[role] : null].filter(Boolean).join(" · ")}
+          {[me?.email ?? user?.email, role ? ROLE_LABEL[role] : null].filter(Boolean).join(" · ")}
         </Text>
       </View>
 
       <Group>
-        {role !== "staff" ? <Row title="Invoices" onPress={() => router.push("/invoices")} /> : null}
-        {role !== "staff" ? <Row title="Support and revisions" onPress={() => router.push("/support")} /> : null}
-        <Row title="Our work" detail="Six live demo websites" onPress={() => router.push("/work")} last />
+        <Row title="Profile" detail="Your name and phone number" onPress={() => router.push("/profile")} />
+        <Row
+          title="Notifications"
+          detail={unread > 0 ? `${unread} unread` : "Nothing new"}
+          onPress={() => router.push("/notifications")}
+          last
+        />
+      </Group>
+
+      <SectionTitle>{role === "staff" ? "My work" : "Records"}</SectionTitle>
+      <Group>
+        {role === "staff" || isAdmin(role) ? <Row title="Tasks" onPress={() => router.push("/tasks")} /> : null}
+        {role !== "staff" ? <Row title="Invoices and payments" onPress={() => router.push("/invoices")} /> : null}
+        {role !== "staff" ? (
+          <Row title={isAdmin(role) ? "Support requests" : "Support and revisions"} onPress={() => router.push("/support")} />
+        ) : null}
+        <Row title="Our work" detail="Live demo websites" onPress={() => router.push("/work")} last />
       </Group>
 
       <SectionTitle>Sign-in</SectionTitle>
@@ -59,7 +73,7 @@ export default function Account() {
         {accountURL ? (
           <Row
             title="Manage account"
-            detail="Change sign-in details or delete your account"
+            detail="Change your password or sign-in details, or delete your account"
             onPress={() => void WebBrowser.openBrowserAsync(accountURL)}
           />
         ) : null}
@@ -69,6 +83,7 @@ export default function Account() {
             disabled={busy}
             onPress={() => {
               setBusy(true);
+              forgetMe();
               signOut().finally(() => setBusy(false));
             }}
           >

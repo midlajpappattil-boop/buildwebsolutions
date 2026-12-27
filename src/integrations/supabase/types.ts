@@ -708,6 +708,19 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      notify_admins: {
+        Args: { _body: string; _title: string }
+        Returns: undefined
+      }
+      notify_user: {
+        Args: { _body: string; _title: string; _user: string }
+        Returns: undefined
+      }
+      report_summary: { Args: Record<PropertyKey, never>; Returns: Json }
+      sync_own_customer: {
+        Args: { _name: string; _phone: string }
+        Returns: undefined
+      }
       user_project_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {

@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { TaskSchema, TaskStatusSchema } from "@/lib/api-schemas/core";
 import { apiHandlers, apiPatch } from "@/lib/api-route";
-import { toTask } from "@/lib/data.server";
+import { namesFor, TASK_COLUMNS, toTask } from "@/lib/data.server";
 
 export const Route = createFileRoute("/api/public/tasks/$id")({
   server: {
@@ -18,10 +18,10 @@ export const Route = createFileRoute("/api/public/tasks/$id")({
             .from("tasks")
             .update({ status: input.status, updated_at: new Date().toISOString() })
             .eq("id", input.id)
-            .select("id, project_id, title, description, status, due_date, projects(title)")
+            .select(TASK_COLUMNS)
             .single();
           if (error) throw error;
-          return toTask(data);
+          return toTask(data, await namesFor(supabase, [data.assigned_to]));
         },
       }),
     ),
