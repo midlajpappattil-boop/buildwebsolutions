@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The phone app (`expo/`) reads and writes data only through operations in `src/routes/api/public/`, called via the generated `expo/lib/api.gen.ts`. Why: installed phone builds depend on that contract.
+- Reads shared by the website's server functions and the phone API live in `src/lib/data.server.ts` and run as the signed-in user. Why: row-level security, not screen logic, decides who sees what.
+- Roles live in `public.user_roles`; role rules are in `src/lib/roles.ts`. Admin writes check the role in the server function before writing. Why: no privilege escalation from the client.
+- Sign-in is Lovable Auth (never `supabase.auth`); roles for new team members arrive through `public.invitations` in the sign-in hook.
