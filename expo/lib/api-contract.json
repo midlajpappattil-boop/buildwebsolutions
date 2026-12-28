@@ -3731,7 +3731,7 @@
     "src/routes/api/public/invitations.$id.ts": "sha256:d2d37a7500888418994ad6b6ae69f96abbdd916dd0f9d210b0f60908f6645ff6",
     "src/routes/api/public/invoices.$id.ts": "sha256:72fdef9dcf752c466ac481401658d1a48d72d132be416788d93ca73169f0d3a6",
     "src/routes/api/public/invoices.ts": "sha256:81ddc71c29d82aaa7da3bd911d463d04dcc263e693cebee08a5f66a2a89f6a35",
-    "src/routes/api/public/me.ts": "sha256:17c118606be7b206571f3020f17dfcfdf539c560359330db7f9af52b77925b4f",
+    "src/routes/api/public/me.ts": "sha256:ec4d00b673c0f8a4ae1251a0f0eb6200ef33dc2fcf7181d7378ced4a333bf841",
     "src/routes/api/public/notifications.ts": "sha256:2753c4e60de64c9829eb81785d144a07ef4b863436dc9e5007df7964e7fc037a",
     "src/routes/api/public/payments.ts": "sha256:511eadab9ed92583f8f19e2d74706740c2fd5ca62ac1686c268346dbaa63d37a",
     "src/routes/api/public/portfolio.$id.ts": "sha256:4172ff7f8da4bb7be379afacd1158faff426f82f7871a11ab50ad29d7d8e3a1b",

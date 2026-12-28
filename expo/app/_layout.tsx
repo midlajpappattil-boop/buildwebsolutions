@@ -108,7 +108,19 @@ export default function RootLayout() {
                       <Stack.Screen name="project/[id]" options={{ ...pushed, title: "Project" }} />
                       <Stack.Screen name="work" options={{ ...pushed, title: "Our work" }} />
                       <Stack.Screen name="support" options={{ ...pushed, title: "Support" }} />
-                      <Stack.Screen name="invoices" options={{ ...pushed, title: "Invoices" }} />
+                      <Stack.Screen name="invoices" options={{ ...pushed, title: "Invoices and payments" }} />
+                      <Stack.Screen name="notifications" options={{ ...pushed, title: "Notifications" }} />
+                      <Stack.Screen name="profile" options={{ ...pushed, title: "Profile" }} />
+                      <Stack.Screen name="customers" options={{ ...pushed, title: "Customers" }} />
+                      <Stack.Screen name="customer-form" options={{ ...pushed, title: "Customer" }} />
+                      <Stack.Screen name="team" options={{ ...pushed, title: "Team" }} />
+                      <Stack.Screen name="tasks" options={{ ...pushed, title: "Tasks" }} />
+                      <Stack.Screen name="task-form" options={{ ...pushed, title: "New task" }} />
+                      <Stack.Screen name="project-form" options={{ ...pushed, title: "Project details" }} />
+                      <Stack.Screen name="enquiries" options={{ ...pushed, title: "Enquiries" }} />
+                      <Stack.Screen name="invoice-form" options={{ ...pushed, title: "New invoice" }} />
+                      <Stack.Screen name="portfolio-form" options={{ ...pushed, title: "Portfolio website" }} />
+                      <Stack.Screen name="reports" options={{ ...pushed, title: "Reports" }} />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>
