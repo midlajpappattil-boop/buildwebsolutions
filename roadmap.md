@@ -12,3 +12,6 @@
 - [ ] English / Malayalam language switcher (website + phone)
 - [ ] Installable website (home-screen icon, offline page)
 - [ ] Pricing and Testimonials sections (waiting on real prices and real testimonials from the owner)
+
+## Requested 29 Dec
+- [ ] Portfolio: Papaya Malabar Royale Dine live demo link -> https://malabar-royal.base44.app (opens in a new tab; nothing else changes)
