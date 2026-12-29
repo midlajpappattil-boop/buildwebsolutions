@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "BuildWeb Project Manager",
+        "subtitle": "Tasks, invoices and customers",
+        "description": "Keep every website project in one place.\n\nBuildWeb Solutions gives you a clear view of your work with the team. Check your projects, follow tasks, and see what is happening without chasing emails.\n\nCustomers sign in with their email and see their own projects. Team members can manage tasks, handle enquiries, and keep customer records tidy.\n\nWhat you can do:\n\n- Browse your projects and open each one to see its details\n- Track all your tasks and your work history\n- Manage customers and your team\n- Review enquiries as they come in\n- Create invoices and follow payments\n- See reports on what is invoiced, received, still to collect, and your expenses\n- Get notifications about your account\n- Send support requests and follow their progress\n- Explore our work and open live demos of real websites\n\nSign in, and your projects, tasks and payments are ready when you are.",
+        "keywords": [
+          "website",
+          "agency",
+          "client",
+          "portal",
+          "billing",
+          "enquiry",
+          "team",
+          "reports",
+          "expenses",
+          "support",
+          "portfolio"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "BuildWeb Solutions",
+        "shortDescription": "Manage website projects, tasks, invoices and customers in one app.",
+        "fullDescription": "BuildWeb Solutions is a project management app for people who build and order websites. It brings projects, tasks, customers, enquiries and payments together, so everyone sees the same progress.\n\nFollow your projects\nOpen the projects tab to browse every job and view its details. Customers sign in with their email address and see their own projects. Team members can edit project details as work moves along.\n\nStay on top of tasks\nThe task list shows everything that needs doing, and the work history shows what has been finished. Add new tasks with a simple form and keep the team aligned.\n\nManage customers and enquiries\nKeep customer records in one list and review new enquiries as they arrive. Each customer record is linked to an email, which gives clients access to their own projects.\n\nInvoices and payments\nCreate invoices and track payments from the same place. The reports screen summarizes what has been invoiced, what has been received, what is still to collect, and what has gone out in expenses. It also counts projects, tasks, enquiries and customers at a glance.\n\nTeam, notifications and support\nView your team members, read account notifications, and send support requests. You can follow each request until it is resolved.\n\nOur work\nBrowse a showcase of finished websites and open a live demo to see the real thing. Pictures in the showcase are illustrative.\n\nSign in to see your projects, tasks and payments in one tidy workspace."
+      }
+    }
+  }
+}
